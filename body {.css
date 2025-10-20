@@ -1,0 +1,197 @@
+/* Đảm bảo giao diện tối ưu trên mọi thiết bị */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f7f3f9; /* Màu nền nhẹ nhàng */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#card-container {
+    width: 90%;
+    max-width: 900px; /* Giới hạn chiều rộng tối đa cho màn hình lớn */
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    transition: transform 0.5s ease-in-out;
+}
+
+.screen {
+    display: none;
+    padding: 20px 0;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Kiểu chữ tiêu đề */
+h1 {
+    color: #e91e63; /* Màu hồng đậm */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #880e4f;
+    font-size: 1.5em;
+    line-height: 1.4;
+}
+
+/* Placeholder cho ảnh */
+.image-placeholder {
+    font-size: 8em; /* Kích thước icon hoặc ảnh đại diện */
+    margin: 30px auto;
+    width: 150px;
+    height: 150px;
+    line-height: 150px;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #fce4ec; /* Màu nền nhẹ cho ảnh */
+    user-select: none; /* Ngăn chọn chữ */
+    transition: transform 0.2s;
+}
+
+.image-placeholder:active {
+    transform: scale(0.95);
+}
+
+.bouquet-image {
+    font-size: 6em; 
+    width: 200px;
+    height: 200px;
+    line-height: 200px;
+    border-radius: 50%;
+}
+
+/* Hộp lời chúc */
+#message-box {
+    background-color: #fff3f8;
+    border: 2px solid #ff7043; /* Màu cam nhẹ */
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px auto;
+    max-width: 80%;
+    transition: opacity 0.5s ease-in-out;
+}
+
+#message-box .title {
+    font-weight: bold;
+    color: #d81b60;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+#message-box p {
+    margin: 5px 0;
+    font-size: 0.95em;
+}
+
+/* Thông báo hướng dẫn */
+#click-prompt, #next-step-prompt {
+    font-style: italic;
+    color: #e91e63;
+    animation: pulse 1.5s infinite;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Animation đơn giản */
+@keyframes pulse {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+/* Ẩn message box và hiển thị lời chúc cuối */
+#message-box.fade-out {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+    margin: 0 auto;
+    border: none;
+}
+
+#final-wish span {
+    color: #e91e63;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 10px;
+}
+
+/* Responsive cho điện thoại (màn hình nhỏ) */
+@media (max-width: 600px) {
+    #card-container {
+        padding: 10px;
+        width: 95%;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    h2 {
+        font-size: 1.3em;
+    }
+
+    .image-placeholder {
+        font-size: 6em;
+        width: 120px;
+        height: 120px;
+        line-height: 120px;
+    }
+
+    .bouquet-image {
+        width: 150px;
+        height: 150px;
+        line-height: 150px;
+    }
+
+    #message-box {
+        max-width: 95%;
+    }
+}
+
+/* Tối ưu màn hình cuối cùng */
+#final-screen {
+    background-color: #333; /* Nền tối */
+    color: #fff;
+    border-radius: 15px;
+    padding: 40px 20px;
+}
+
+#final-screen h1 {
+    color: #ff5252; /* Màu đỏ nổi bật */
+}
+
+#final-screen p {
+    font-size: 1.2em;
+    color: #ffd1dc;
+}
+
+.love-image {
+    background: none;
+    font-size: 10em;
+    text-align: center;
+}
+
+.final-image {
+    max-width: 65%; /* Giúp ảnh không tràn ra ngoài container */
+    height: auto; /* Giữ tỷ lệ ảnh */
+    display: block; /* Giúp dễ căn giữa hơn */
+    margin: 20px auto; /* Tạo khoảng trống và căn giữa ảnh theo chiều ngang */
+    border-radius: 10px; /* Làm mềm các góc ảnh (tùy chọn) */
+}
+#final-screen {
+    text-align: center; /* Căn giữa tất cả nội dung trên trang cuối */
+    padding: 20px;
+}
